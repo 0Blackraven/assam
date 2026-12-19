@@ -1,0 +1,76 @@
+html:has(.welcome[open]) {
+  overflow: hidden;
+  overscroll-behavior: none;
+}
+
+.welcome[open] {
+  position: fixed;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  width: 100vw;
+  height: 100vh;
+  height: 100dvh;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  border: 0;
+  background: transparent;
+  color: var(--color-forest);
+  touch-action: none;
+}
+
+.welcome::backdrop { background: transparent; }
+
+.welcome-top, .welcome-bottom {
+  position: absolute;
+  inset-inline: 0;
+  height: 50%;
+  background: var(--color-sand);
+}
+
+.welcome-top { top: 0; }
+.welcome-bottom { bottom: 0; }
+
+/* Cover fractional pixels along the join on odd-height viewports. */
+.welcome-top::after, .welcome-bottom::before {
+  content: '';
+  position: absolute;
+  inset-inline: 0;
+  height: 1px;
+  background: inherit;
+}
+.welcome-top::after { top: 100%; }
+.welcome-bottom::before { bottom: 100%; }
+
+.welcome-mark {
+  position: relative;
+  width: min(48vw, 32vh, 256px);
+  width: min(48vw, 32dvh, 256px);
+  opacity: 0;
+}
+
+.welcome-mark img { width: 100%; height: auto; }
+
+/* Only the image contributes to the centered grid item's dimensions. */
+.welcome-copy {
+  position: absolute;
+  top: calc(100% + 24px);
+  left: 50%;
+  transform: translateX(-50%);
+  width: 90vw;
+  text-align: center;
+  font: clamp(18px, 2vw, 24px)/1.3 Georgia, serif;
+}
+
+.welcome-copy [lang="as"] {
+  margin-bottom: 8px;
+  font: 500 clamp(28px, 3vw, 40px)/1.25 "Noto Serif Bengali", "Nirmala UI", serif;
+}
+
+@media (max-height: 400px) {
+  .welcome-copy { top: calc(100% + 8px); font-size: 16px; }
+  .welcome-copy [lang="as"] { font-size: 24px; }
+}

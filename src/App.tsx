@@ -1,120 +1,56 @@
-import { useState } from 'react'
-import heroImg from './assets/hero.png'
-import reactLogo from './assets/react.svg'
-import viteLogo from './assets/vite.svg'
-import './App.css'
+import Navbar from './components/navbar'
+import ScrollReminder from './components/scrollReminder'
+import Welcome from './components/welcome'
+import Hero from './sections/hero'
+import { credits, highlights } from './texts'
 
 function App() {
-  const [count, setCount] = useState(0)
-
   return (
     <>
-      <section id="center">
-        <div className="hero">
-          <img src={heroImg} className="base" width="170" height="179" alt="" />
-          <img src={reactLogo} className="framework" alt="React logo" />
-          <img src={viteLogo} className="vite" alt="Vite logo" />
+      <Welcome />
+      <Navbar />
+      <ScrollReminder />
+      <main>
+        <Hero />
+        <section id="destinations" className="page-wrap">
+          <p className="eyebrow">For first-time visitors</p>
+          <h2>Three stops in Assam</h2>
+          <div className="grid gap-10 md:grid-cols-3 md:gap-6">
+            {highlights.map(({ name, image, alt, description }) => (
+              <article key={name}>
+                <img src={image} alt={alt} loading="lazy" className="aspect-4/3 w-full rounded-2xl object-cover" />
+                <h3>{name}</h3>
+                <p>{description}</p>
+              </article>
+            ))}
+          </div>
+          <aside className="mt-12 flex flex-col gap-2 rounded-2xl bg-olive p-6 text-cream md:flex-row md:gap-6">
+            <strong className="shrink-0">Ferry tip</strong>
+            <p>Heading to Majuli from Jorhat? Ask about the last return ferry at Nimati Ghat before you board, so you know how long you have on the island.</p>
+          </aside>
+        </section>
+      </main>
+      <footer id="contact" className="bg-forest text-cream">
+        <div className="page-wrap">
+          <div className="flex flex-wrap items-center justify-between gap-6">
+            <h2>Planning your trip?</h2>
+            <a className="action" href="https://assamtourism.gov.in/Contact-Us.php">
+              Contact Assam Tourism <span aria-hidden="true">↗</span>
+            </a>
+          </div>
+          <details className="mt-8 text-sm">
+            <summary className="cursor-pointer">Photo credits</summary>
+            <p className="my-4">Wikimedia Commons photos resized or cropped for display.</p>
+            {credits.map(([file, author, version]) => (
+              <p key={file} className="mt-2">
+                <a className="underline" href={`https://commons.wikimedia.org/wiki/File:${file}`}>{author}</a>
+                {' · '}
+                <a className="underline" href={`https://creativecommons.org/licenses/by-sa/${version}/`}>CC BY-SA {version}</a>
+              </p>
+            ))}
+          </details>
         </div>
-        <div>
-          <h1>Get started</h1>
-          <p>
-            Edit <code>src/App.tsx</code> and save to test <code>HMR</code>
-          </p>
-        </div>
-        <button
-          type="button"
-          className="counter"
-          onClick={() => setCount((count) => count + 1)}
-        >
-          Count is {count}
-        </button>
-      </section>
-
-      <div className="ticks"></div>
-
-      <section id="next-steps">
-        <div id="docs">
-          <svg className="icon" role="presentation" aria-hidden="true">
-            <use href="/icons.svg#documentation-icon"></use>
-          </svg>
-          <h2>Documentation</h2>
-          <p>Your questions, answered</p>
-          <ul>
-            <li>
-              <a href="https://vite.dev/" target="_blank">
-                <img className="logo" src={viteLogo} alt="" />
-                Explore Vite
-              </a>
-            </li>
-            <li>
-              <a href="https://react.dev/" target="_blank">
-                <img className="button-icon" src={reactLogo} alt="" />
-                Learn more
-              </a>
-            </li>
-          </ul>
-        </div>
-        <div id="social">
-          <svg className="icon" role="presentation" aria-hidden="true">
-            <use href="/icons.svg#social-icon"></use>
-          </svg>
-          <h2>Connect with us</h2>
-          <p>Join the Vite community</p>
-          <ul>
-            <li>
-              <a href="https://github.com/vitejs/vite" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#github-icon"></use>
-                </svg>
-                GitHub
-              </a>
-            </li>
-            <li>
-              <a href="https://chat.vite.dev/" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#discord-icon"></use>
-                </svg>
-                Discord
-              </a>
-            </li>
-            <li>
-              <a href="https://x.com/vite_js" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#x-icon"></use>
-                </svg>
-                X.com
-              </a>
-            </li>
-            <li>
-              <a href="https://bsky.app/profile/vite.dev" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#bluesky-icon"></use>
-                </svg>
-                Bluesky
-              </a>
-            </li>
-          </ul>
-        </div>
-      </section>
-
-      <div className="ticks"></div>
-      <section id="spacer"></section>
+      </footer>
     </>
   )
 }
