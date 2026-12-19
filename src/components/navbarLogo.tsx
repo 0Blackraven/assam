@@ -70,7 +70,7 @@ export default function NavbarLogo({ className = '' }: { className?: string }) {
       ref={scope}
       role="img"
       aria-label="Assam"
-      className={`inline-grid whitespace-nowrap text-left font-bold ${className}`}
+      className={`inline-grid whitespace-nowrap text-left font-display ${className}`}
     >
       {words.map(({ lang, text }, index) => (
         <span key={lang} lang={lang} aria-hidden="true" className="col-start-1 row-start-1">

@@ -148,7 +148,7 @@ function TravelCalendar() {
         <span className="h-6 w-2 rounded-full bg-sand ring-2 ring-forest" />
       </div>
       <div className="rounded-t-2xl bg-olive px-4 pt-8 pb-6 text-center text-cream">
-        <h3 id="calendar-heading" className="m-0 text-2xl font-bold">{destinationMonthline}</h3>
+        <h3 id="calendar-heading" className="m-0 text-2xl">{destinationMonthline}</h3>
         <p className="mt-2 text-balance text-sm">{destinationFollowUp}</p>
       </div>
       <ul className="grid grid-cols-3 gap-px overflow-hidden rounded-b-2xl bg-olive/20">
@@ -156,6 +156,8 @@ function TravelCalendar() {
           <li key={month} className="bg-cream">
             <a
               href={url}
+              target="_blank"
+              rel="noopener noreferrer"
               aria-label={month + ' travel guide'}
               aria-current={index === currentMonth ? 'date' : undefined}
               className="group grid min-h-16 place-items-center font-semibold capitalize
@@ -180,7 +182,7 @@ export default function Destinations() {
     <section id="destinations" className="page-wrap" aria-labelledby="destination-heading">
       <div className="grid items-start gap-10 lg:grid-cols-[minmax(0,3fr)_minmax(0,1fr)]">
         <div>
-          <h2 id="destination-heading" className="font-bold text-olive">{destinationTagline}</h2>
+          <h2 id="destination-heading" className="text-olive">{destinationTagline}</h2>
           <p className="mt-2 lg:text-lg">{destinationSecondaryline}</p>
 
           <ol className="mt-8 grid gap-x-6 gap-y-10 sm:grid-cols-2 xl:grid-cols-4">
@@ -191,7 +193,7 @@ export default function Destinations() {
                   after:hidden after:border-t-2 after:border-dashed after:border-sand
                   sm:odd:after:block xl:[&:nth-child(4n+2)]:after:block"
               >
-                <a href={guideUrl} className="group relative z-10 block">
+                <a href={guideUrl} target="_blank" rel="noopener noreferrer" className="group relative z-10 block">
                   <span className="grid size-8 place-items-center rounded-full bg-olive text-sm font-bold text-cream group-hover:bg-forest">
                     {String(id).padStart(2, '0')}
                   </span>
@@ -201,7 +203,7 @@ export default function Destinations() {
                     loading="lazy"
                     className="mt-4 aspect-4/3 w-full rounded-2xl object-cover"
                   />
-                  <span className="mt-4 flex items-baseline justify-between gap-2 text-xl font-bold">
+                  <span className="mt-4 flex items-baseline justify-between gap-2 text-xl font-display">
                     <span className="capitalize underline-offset-4 group-hover:underline">{place}</span>
                     <span aria-hidden="true" className="text-olive">↗</span>
                   </span>

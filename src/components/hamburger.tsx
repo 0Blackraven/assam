@@ -53,7 +53,7 @@ export default function Hamburger({ links }: Props) {
               key={href}
               href={href}
               onClick={() => drawer.current?.close()}
-              className="block border-b border-forest/15 py-6 text-xl font-medium"
+              className="block border-b border-forest/15 py-6 text-xl font-display"
             >
               {label}
             </a>

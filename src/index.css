@@ -1,4 +1,6 @@
 @import "tailwindcss";
+@import "@fontsource/gloock/latin-400.css";
+@import "@fontsource-variable/inter/index.css";
 
 html:has(.nav-drawer[open], [data-zooming]) {
   overflow: hidden;
@@ -27,6 +29,8 @@ html:has(.nav-drawer[open], [data-zooming]) {
 }
 
 @theme {
+  --font-sans: "Inter Variable", Arial, sans-serif;
+  --font-display: "Gloock", Georgia, serif;
   --color-olive: #606C38;
   --color-sand: #DDA15E;
   --color-cream: #F2E8C9;
@@ -38,7 +42,7 @@ body {
   padding-inline: var(--page-padding);
   background: color-mix(in srgb, var(--color-cream) 75%, transparent);
   color: var(--color-forest);
-  font-family: Arial, sans-serif;
+  font-family: var(--font-sans);
   line-height: 1.5;
 }
 
@@ -49,7 +53,12 @@ html { scroll-padding-top: 72px; }
 
 @layer base {
 
-  h1, h2, h3 {line-height: 1.08; text-wrap: balance; }
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-display);
+    font-weight: 400;
+    line-height: 1.15;
+    text-wrap: balance;
+  }
 
   h1 {
     font-size: clamp(32px, min(10vw, 5.6dvh), 56px);

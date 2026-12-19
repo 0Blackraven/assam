@@ -62,7 +62,7 @@ html:has(.welcome[open]) {
   transform: translateX(-50%);
   width: 90vw;
   text-align: center;
-  font: clamp(18px, 2vw, 24px)/1.3 Georgia, serif;
+  font: clamp(18px, 2vw, 24px)/1.3 var(--font-display);
 }
 
 .welcome-copy [lang="as"] {

@@ -61,7 +61,7 @@ const TouristInfoCentres = [
 
 export default function ContactUs() {
   function takeToAssamSite() {
-    window.location.assign('https://assamtourism.gov.in/Contact-Us.php')
+    window.open('https://assamtourism.gov.in/Contact-Us.php', '_blank', 'noopener,noreferrer')
   }
 
   return (
@@ -85,7 +85,7 @@ export default function ContactUs() {
         <ul className="grid gap-x-8 gap-y-8 md:grid-cols-2 xl:grid-cols-3">
           {TouristInfoCentres.map(({ id, location, name, address, phones, email }) => (
             <li key={id} className="min-w-0 border-t border-cream/35 pt-4">
-              <h4 className="text-xl font-semibold">{location}</h4>
+              <h4 className="text-xl">{location}</h4>
               <address className="mt-2 text-sm leading-6 not-italic">
                 <p className="font-medium">{name}</p>
                 <p>{address}</p>

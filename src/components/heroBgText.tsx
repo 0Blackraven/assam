@@ -21,8 +21,7 @@ export default function HeroBgText() {
         textAnchor="middle"
         textLength="358"
         lengthAdjust="spacingAndGlyphs"
-        fontFamily="Arial Black, Arial, sans-serif"
-        fontWeight="800"
+        fontFamily="var(--font-display)"
         fontSize="100"
         fill={`url(#${gradientId})`}
       >
