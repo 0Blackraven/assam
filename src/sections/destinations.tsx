@@ -1,3 +1,4 @@
+import { preload } from 'react-dom'
 import {
   destinationFollowUp,
   destinationMonthline,
@@ -60,7 +61,7 @@ const assamDestinations = [
     id: 6,
     title: "A Taste of Assam",
     place: "guwahati",
-    image: "/destination/guwahati.webp",
+    image: "/collage/culinary.webp",
     guideUrl: "https://www.waytoindia.com/travel-guide/assam/guwahati",
   },
   {
@@ -88,21 +89,21 @@ const assamDestinations = [
     id: 10,
     title: "Meet the One-Horned",
     place: "kaziranga",
-    image: "/destination/kaziranga.webp",
+    image: "/collage/park.webp",
     guideUrl: "https://www.thestupidbear.com/travel-guide-to-kaziranga-national-park-assam/",
   },
   {
     id: 11,
     title: "From Leaf to Cup",
     place: "jorhat",
-    image: "/destination/jorhat.png",
+    image: "/destination/jorhat.webp",
     guideUrl: "https://www.esikkimtourism.in/how-to-reach-jorhat-assam-by-air-train-and-road/",
   },
   {
     id: 12,
     title: "Behind the Masks",
     place: "majuli",
-    image: "/destination/majuli.jpg",
+    image: "/collage/majuli.jpg",
     guideUrl: "https://thirdeyetraveller.com/jorhat-majuli-island-2018-ferry-times-prices/",
   },
   {
@@ -116,7 +117,7 @@ const assamDestinations = [
     id: 14,
     title: "The Royal Resting Grounds",
     place: "charaideo",
-    image: "/destination/charaideo.png",
+    image: "/destination/charaideo.webp",
     guideUrl: "https://travellingslacker.com/charaideo-maidams-hobbiton-on-the-hilltop/",
   },
   {
@@ -178,6 +179,12 @@ function TravelCalendar() {
 }
 
 export default function Destinations() {
+  for (const { image } of assamDestinations) {
+    if (image.startsWith('/destination/')) {
+      preload(image, { as: 'image', fetchPriority: 'low' })
+    }
+  }
+
   return (
     <section id="destinations" className="page-wrap" aria-labelledby="destination-heading">
       <div className="grid items-start gap-10 lg:grid-cols-[minmax(0,3fr)_minmax(0,1fr)]">

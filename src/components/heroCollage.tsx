@@ -1,5 +1,6 @@
 import { useLayoutEffect, useRef, type ReactNode } from 'react'
 import { animateMini, scroll } from 'framer-motion/dom'
+import { preload } from 'react-dom'
 
 // Insets run clockwise from the top. The center takes 25% in landscape and 40% in portrait.
 const photos = [
@@ -53,6 +54,10 @@ const startLayout = {
 }
 
 export default function HeroCollage({ children }: { children?: ReactNode }) {
+  for (const { file } of photos) {
+    preload(`/collage/${file}`, { as: 'image' })
+  }
+
   const container = useRef<HTMLDivElement>(null)
   const frame = useRef<HTMLDivElement>(null)
 
