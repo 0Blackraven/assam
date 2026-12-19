@@ -1,4 +1,5 @@
 import type { ComponentProps } from 'react'
+import { twMerge } from 'tailwind-merge'
 
 const radius = {
   fullyRounded: 'rounded-full',
@@ -19,11 +20,14 @@ export default function Button({
   return (
     <button
       type={type}
-      className={`flex h-15 w-fit shrink-0 items-center justify-center gap-2 whitespace-nowrap
-        px-8 py-6 text-sm font-medium text-olive transition-colors duration-150
-        disabled:pointer-events-none disabled:opacity-50
-        [&_svg]:pointer-events-none [&_svg]:size-4 [&_svg]:shrink-0 ring-olive border-olive border-2
-        ${radius[variant]} ${className}`}
+      className={twMerge(
+        'flex h-15 w-fit shrink-0 items-center justify-center gap-2 whitespace-nowrap',
+        'px-8 py-6 text-sm font-medium text-olive transition-colors duration-150',
+        'ring-olive border-olive border-2 disabled:pointer-events-none disabled:opacity-50',
+        '[&_svg]:pointer-events-none [&_svg]:size-4 [&_svg]:shrink-0',
+        radius[variant],
+        className,
+      )}
       {...props}
     />
   )

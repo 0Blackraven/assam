@@ -2,6 +2,11 @@ export const mainTagline1 = `Kyu na iss baar`
 export const mainTagline2 = `Chicken Neck ke uss paar.`
 export const secondaryTagline = 'Explore the land of tea and the Ahoms.'
 
+export const destinationTagline = "1st time in Assam!!"
+export const destinationSecondaryline = "Lets try this 16 stop journey"
+export const destinationMonthline = "Assam by month"
+export const destinationFollowUp = "Choose a month to see what’s happening in Assam."
+
 export const highlights = [
   {
     name: 'Kaziranga National Park',
@@ -21,11 +26,4 @@ export const highlights = [
     alt: 'Rows of tea bushes beneath the shade trees of Paneri',
     description: 'Follow the tree-lined roads around Paneri, then stop for a strong cup of local Assam tea.',
   },
-]
-
-export const credits = [
-  ['Beauty_of_Kaziranga_National_Park.jpg', 'Diganta Talukdar', '4.0'],
-  ['Rhinoceros_unicornis,_Kaziranga_(2006).jpg', 'Yathin S Krishnappa', '3.0'],
-  ['Majuli_-_The_largest_river_island.jpg', 'Udit Kapoor', '4.0'],
-  ['Paneri_Tea_Garden.jpg', 'Mrinmay Pathak', '4.0'],
 ]

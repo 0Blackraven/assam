@@ -34,11 +34,12 @@ html:has(.nav-drawer[open], [data-zooming]) {
 }
 
 body {
+  --page-padding: 32px;
+  padding-inline: var(--page-padding);
   background: color-mix(in srgb, var(--color-cream) 75%, transparent);
   color: var(--color-forest);
   font-family: Arial, sans-serif;
   line-height: 1.5;
-  padding: 0px 24px;
 }
 
 html { scroll-padding-top: 72px; }
@@ -64,6 +65,10 @@ html { scroll-padding-top: 72px; }
     font-size: clamp(24px, 2vw, 40px);
     margin: 24px 0 8px;
   }
+
+  p { 
+    line-height: 1.6; 
+  }
 }
 
 .action {
@@ -77,21 +82,14 @@ html { scroll-padding-top: 72px; }
   font-weight: 700;
   transition: transform 160ms ease-out, background-color 160ms ease;
 }
-.action span { font-size: 24px; line-height: 1; }
-.page-wrap { max-width: 1440px; margin: auto; padding: 56px 24px; }
-.eyebrow {
-  margin-bottom: 16px;
-  font-size: 12px;
-  letter-spacing: .16em;
-  font-weight: 700;
-  text-transform: uppercase;
-  color: var(--color-olive);
-}
-#destinations h2 { margin-bottom: 40px; }
-article p { line-height: 1.6; }
+
+/* Keep edge-to-edge backgrounds and fixed controls aligned with the body. */
+.full-bleed { margin-inline: calc(-1 * var(--page-padding)); }
+.section-x { padding-inline: var(--page-padding); }
+.page-wrap { padding-block: 56px; }
 
 @media (min-width: 48rem) {
-  .page-wrap { padding: 80px 64px; }
+  .page-wrap { padding-block: 80px; }
 }
 
 @media (hover: hover) {

@@ -35,7 +35,7 @@ export default function Hamburger({ links }: Props) {
           if (event.target === event.currentTarget) drawer.current?.close()
         }}
       >
-        <div className="min-h-full px-6">
+        <div className="section-x min-h-full">
           <div className="flex h-16 items-center justify-end">
             <button
               type="button"

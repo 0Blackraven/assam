@@ -63,7 +63,7 @@ export default function Navbar() {
     <header ref={scope} className="fixed inset-x-0 top-0 z-50">
       <nav
         aria-label="Main"
-        className={`flex h-16 items-center justify-between px-6 text-forest md:px-8 `}
+        className="section-x flex h-16 items-center justify-between text-forest"
       >
         <a href="#home" aria-label="Assam home">
           <NavbarLogo className="text-2xl" />

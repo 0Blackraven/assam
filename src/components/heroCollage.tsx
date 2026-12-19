@@ -191,7 +191,7 @@ export default function HeroCollage({ children }: { children?: ReactNode }) {
               mask-[linear-gradient(black_60%,transparent_90%)] portrait:bg-linear-to-b portrait:via-30% portrait:to-54%"
           />
         )}
-        <div className="absolute inset-x-6 top-24 landscape:top-1/2 landscape:-translate-y-1/2 [@media(max-height:640px)_and_(orientation:portrait)]:top-20">
+        <div className="section-x absolute inset-x-0 top-24 landscape:top-1/2 landscape:-translate-y-1/2 [@media(max-height:640px)_and_(orientation:portrait)]:top-20">
           {children}
         </div>
       </div>

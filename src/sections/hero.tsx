@@ -4,14 +4,14 @@ import { mainTagline1, mainTagline2, secondaryTagline } from '../texts'
 
 export default function Hero() {
   return (
-    <section id="home" className="-mx-6 text-olive">
+    <section id="home" className="full-bleed text-olive">
       <HeroCollage>
-        <div className="flex flex-col gap-6 landscape:w-1/2 landscape:pr-6">
-          <div>
+        <div className="flex flex-col gap-8 landscape:w-1/2">
+          <div className='space-y-2'>
             <h1 className="text-xl font-bold md:text-3xl lg:text-6xl">
               {mainTagline1} <span className="block">{mainTagline2}</span>
             </h1>
-            <p className="mt-4 text-balance px-2 lg:text-lg">{secondaryTagline}</p>
+            <p className="text-balance lg:text-lg">{secondaryTagline}</p>
           </div>
           <Button
             variant="rounded"
