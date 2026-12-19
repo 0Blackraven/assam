@@ -165,7 +165,7 @@ function TravelCalendar() {
                 hover:bg-olive/10 focus-visible:-outline-offset-4"
             >
               <span className={index === currentMonth
-                ? 'grid size-12 place-items-center rounded-full bg-forest text-cream group-hover:bg-olive'
+                ? 'grid size-12 place-items-center rounded-full border border-olive bg-transparent text-forest'
                 : 'group-hover:underline group-hover:underline-offset-4'}
               >
                 {month.slice(0, 3)}
